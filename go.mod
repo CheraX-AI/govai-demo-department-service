@@ -1,3 +1,3 @@
-module github.com/CheraX-AI/govai-agentic-platform/backend/services/dummy-department-service
+module github.com/CheraX-AI/govai-demo-department-service
 
 go 1.26.0
