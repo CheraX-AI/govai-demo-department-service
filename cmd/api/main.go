@@ -6,11 +6,16 @@ import (
 	"os"
 	"time"
 
-	"github.com/CheraX-AI/govai-agentic-platform/backend/services/dummy-department-service/internal/httpapi"
+	"github.com/CheraX-AI/govai-demo-department-service/internal/httpapi"
 )
 
 func main() {
 	addr := os.Getenv("DUMMY_DEPARTMENT_ADDR")
+
+	if port := os.Getenv("PORT"); port != "" {
+		addr = "0.0.0.0:" + port
+	}
+
 	if addr == "" {
 		addr = "127.0.0.1:5004"
 	}

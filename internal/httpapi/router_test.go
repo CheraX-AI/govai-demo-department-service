@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CheraX-AI/govai-agentic-platform/backend/services/dummy-department-service/internal/httpapi"
+	"github.com/CheraX-AI/govai-demo-department-service/internal/httpapi"
 )
 
 func TestDepartmentEndpoints(t *testing.T) {
