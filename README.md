@@ -7,13 +7,16 @@ This standalone demo API serves a synthetic TIN registration form for GovAI's MC
 From the repository root, using Go 1.26 or later:
 
 ```powershell
-cd backend/services/dummy-department-service
 go run ./cmd/api
 ```
 
 The default base URL is `http://127.0.0.1:5004`. Set `DUMMY_DEPARTMENT_ADDR` to override the listen address. The service needs no database, credentials, or other GovAI services.
 
-Run `go test ./...` from the service directory.
+Run `go test ./...` from the repository root.
+
+## Deployment
+
+The service is deployed on Heroku. The `Procfile` runs the built `bin/api`, and Heroku's `PORT` variable makes it listen on `0.0.0.0:$PORT`. GovAI's MCP tool service in k3s reaches it through the Heroku HTTPS URL.
 
 Open [the demo application](http://127.0.0.1:5004/application) to enter and check fictional details on one page. The preview holds the values on the page until it is reloaded.
 
