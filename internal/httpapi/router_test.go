@@ -34,18 +34,18 @@ func TestDepartmentEndpoints(t *testing.T) {
 	path := "/forms/demo_tin_registration"
 	schema := readJSON(t, get(path))
 	fields := []any{
-		map[string]any{"name": "full_name", "type": "string", "required": true},
-		map[string]any{"name": "nic_number", "type": "string", "required": true},
-		map[string]any{"name": "date_of_birth", "type": "date", "required": true, "format": "date"},
-		map[string]any{"name": "gender", "type": "string", "required": true},
-		map[string]any{"name": "nationality", "type": "string", "required": true},
-		map[string]any{"name": "preferred_language", "type": "string", "required": true},
-		map[string]any{"name": "address_line_1", "type": "string", "required": true},
-		map[string]any{"name": "address_line_2", "type": "string", "required": false},
-		map[string]any{"name": "district", "type": "string", "required": true},
-		map[string]any{"name": "province", "type": "string", "required": true},
-		map[string]any{"name": "mobile_number", "type": "string", "required": true},
-		map[string]any{"name": "email", "type": "string", "required": true, "format": "email"},
+		map[string]any{"name": "full_name", "label": "Full name", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "nic_number", "label": "NIC number", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "date_of_birth", "label": "Date of birth", "source": "citizen_input", "type": "date", "required": true, "format": "date"},
+		map[string]any{"name": "gender", "label": "Gender", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "nationality", "label": "Nationality", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "preferred_language", "label": "Preferred language", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "address_line_1", "label": "Address line 1", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "address_line_2", "label": "Address line 2", "source": "citizen_input", "type": "string", "required": false},
+		map[string]any{"name": "district", "label": "District", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "province", "label": "Province", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "mobile_number", "label": "Mobile number", "source": "citizen_input", "type": "string", "required": true},
+		map[string]any{"name": "email", "label": "Email", "source": "account", "type": "string", "required": true, "format": "email"},
 	}
 	if schema["form_id"] != "demo_tin_registration" || schema["version"] != "1.0" ||
 		!reflect.DeepEqual(schema["fields"], fields) {
