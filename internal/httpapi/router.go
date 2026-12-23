@@ -23,9 +23,11 @@ var applicationJS []byte
 
 type formField struct {
 	Name     string `json:"name"`
+	Label    string `json:"label,omitempty"`
 	Type     string `json:"type"`
 	Required bool   `json:"required"`
 	Format   string `json:"format,omitempty"`
+	Source   string `json:"source,omitempty"`
 }
 
 type formSchema struct {
@@ -64,18 +66,18 @@ func New() http.Handler {
 		Version: tinVersion,
 		Title:   tinTitle,
 		Fields: []formField{
-			{Name: "full_name", Type: "string", Required: true},
-			{Name: "nic_number", Type: "string", Required: true},
-			{Name: "date_of_birth", Type: "date", Required: true, Format: "date"},
-			{Name: "gender", Type: "string", Required: true},
-			{Name: "nationality", Type: "string", Required: true},
-			{Name: "preferred_language", Type: "string", Required: true},
-			{Name: "address_line_1", Type: "string", Required: true},
-			{Name: "address_line_2", Type: "string", Required: false},
-			{Name: "district", Type: "string", Required: true},
-			{Name: "province", Type: "string", Required: true},
-			{Name: "mobile_number", Type: "string", Required: true},
-			{Name: "email", Type: "string", Required: true, Format: "email"},
+			{Name: "full_name", Label: "Full name", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "nic_number", Label: "NIC number", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "date_of_birth", Label: "Date of birth", Source: "citizen_input", Type: "date", Required: true, Format: "date"},
+			{Name: "gender", Label: "Gender", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "nationality", Label: "Nationality", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "preferred_language", Label: "Preferred language", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "address_line_1", Label: "Address line 1", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "address_line_2", Label: "Address line 2", Source: "citizen_input", Type: "string", Required: false},
+			{Name: "district", Label: "District", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "province", Label: "Province", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "mobile_number", Label: "Mobile number", Source: "citizen_input", Type: "string", Required: true},
+			{Name: "email", Label: "Email", Source: "account", Type: "string", Required: true, Format: "email"},
 		},
 	}
 	catalogue := serviceCatalogue{Services: []departmentService{
